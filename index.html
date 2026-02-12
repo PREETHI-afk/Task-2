@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Form with Captcha</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;   /* page background */
+      display: flex;
+      justify-content: center;     /* horizontal center */
+      align-items: center;         /* vertical center */
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      min-width: 300px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #captchaBox {
+      display: none;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 3px;
+      background: #f2f2f2;
+      padding: 8px;
+      text-align: center;
+    }
+
+    #extraField {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="myForm">
+    <div class="field">
+      <input type="text" placeholder="First input" required>
+    </div>
+
+    <div class="field">
+      <input type="text" placeholder="Second input" required>
+    </div>
+
+    <div id="captchaBox"></div>
+
+    <div class="field" id="extraField">
+      <input type="text" id="captchaInput" placeholder="Enter captcha">
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const captchaBox = document.getElementById("captchaBox");
+    const extraField = document.getElementById("extraField");
+    const captchaInput = document.getElementById("captchaInput");
+
+    let step = 1;
+    let captchaValue = "";
+
+    function generateCaptcha() {
+      captchaValue = Math.random().toString(36).substring(2, 7).toUpperCase();
+      captchaBox.textContent = captchaValue;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // prevent page reload
+
+      if (step === 1) {
+        generateCaptcha();
+        captchaBox.style.display = "block";
+        extraField.style.display = "block";
+        step = 2;
+      } else {
+        if (captchaInput.value.toUpperCase() === captchaValue) {
+          alert("Submitted successfully");
+        } else {
+          alert("Invalid captcha");
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
